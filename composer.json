@@ -1,0 +1,41 @@
+{
+    "name": "springedge/springedge-php",
+    "description": "Official SpringEdge SMS and WhatsApp API for PHP: DLT SMS with sender IDs and templates, WhatsApp templates, media and buttons, delivery status and signed webhooks. PHP 7.4+, no dependencies.",
+    "type": "library",
+    "keywords": [
+        "springedge",
+        "sms",
+        "whatsapp",
+        "whatsapp-business-api",
+        "sms-api",
+        "dlt",
+        "india",
+        "otp",
+        "bulk-sms"
+    ],
+    "homepage": "https://www.springedge.com",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Spring Edge",
+            "email": "contact@springedge.com"
+        }
+    ],
+    "support": {
+        "email": "contact@springedge.com",
+        "issues": "https://github.com/spring-edge/springedge-php/issues",
+        "source": "https://github.com/spring-edge/springedge-php"
+    },
+    "require": {
+        "php": ">=7.4",
+        "ext-json": "*"
+    },
+    "suggest": {
+        "ext-curl": "Faster HTTP; without it PHP streams are used"
+    },
+    "autoload": {
+        "psr-4": {
+            "SpringEdge\\": "src/"
+        }
+    }
+}

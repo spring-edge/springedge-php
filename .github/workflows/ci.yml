@@ -1,0 +1,40 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, json
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Lint
+        run: find src tests autoload.php -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+      - name: Validate composer.json
+        run: composer validate --strict
+      - name: Shared SpringEdge SDK test cases (SMS + WhatsApp)
+        run: php -d error_reporting=-1 tests/run.php
+      - name: End-to-end against the mock SpringEdge API (nothing real is sent)
+        run: |
+          node mock-server/server.mjs 8787 &
+          for i in $(seq 1 20); do curl -s -o /dev/null http://127.0.0.1:8787/v1/__mock/stats && break; sleep 0.5; done
+          MOCK_URL=http://127.0.0.1:8787 php -d error_reporting=-1 tests/integration.php
