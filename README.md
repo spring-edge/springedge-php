@@ -27,7 +27,7 @@ One API key works for both. PHP 7.4 to 8.4, no dependencies (uses curl when avai
 composer require springedge/springedge-php
 ```
 
-Until it is on Packagist, add this repository to your `composer.json` (`"repositories": [{"type": "vcs", "url": "https://github.com/spring-edge/springedge-php"}]`) or download the [latest release](https://github.com/spring-edge/springedge-php/releases/latest). Without Composer: `require 'springedge-php/autoload.php';`.
+Without Composer: download the [latest release](https://github.com/spring-edge/springedge-php/releases/latest) and `require 'springedge-php/autoload.php';`.
 
 You need a SpringEdge account and an API key (SpringEdge panel → Developers → API Keys). Keep the key out of your code:
 
